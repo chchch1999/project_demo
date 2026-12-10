@@ -16,5 +16,5 @@ This repository contains five projects, each with different focuses, ranging fro
 4. **[R Project on Data Science](r_project/report.pdf)**: 
    A data science project using n-gram analysis in R.
 
-5. **[ledger-2026](https://github.com/chchch1999/ledger-2026)**: 
-   A lightweight, login-free expense tracker (single-file HTML + `config.js`), with multi-currency conversion and editable categories and rules.
+5. **[ledger-2026 (live demo)](https://chchch1999.github.io/ledger-2026/)**: 
+   A lightweight, login-free expense tracker (single-file HTML + `config.js`), with multi-currency conversion and editable categories and rules. [Source code](https://github.com/chchch1999/ledger-2026).
