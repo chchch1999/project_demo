@@ -1,6 +1,6 @@
 # Chieh-Ching's Project Repository
 
-This repository contains four projects, each with different focuses, ranging from corpus analysis to object-oriented programming and data science.
+This repository contains five projects, each with different focuses, ranging from corpus analysis to object-oriented programming, data science and a small web tool.
 
 ## Projects
 
@@ -15,3 +15,6 @@ This repository contains four projects, each with different focuses, ranging fro
 
 4. **[R Project on Data Science](r_project/report.pdf)**: 
    A data science project using n-gram analysis in R.
+
+5. **[ledger-2026](https://github.com/chchch1999/ledger-2026)**: 
+   A lightweight, login-free expense tracker (single-file HTML + `config.js`), with multi-currency conversion and editable categories and rules.
