@@ -147,7 +147,7 @@ summary.h3s{font-size:16px;font-weight:600}
   <div class="row" style="margin-top:8px"><button id="parse">解析</button></div>
   <div id="map" class="hid">
    <div class="row" id="mapsel"></div>
-   <div class="row"><div><label>預設幣別</label><select id="defcur"></select></div><div><label>金額欄性質</label><label style="font-size:14px;color:var(--tx)"><input type="checkbox" id="orig"> 金額欄是原幣，依匯率換算成台幣</label></div></div>
+   <div class="row"><div><label>預設幣別</label><select id="defcur"></select></div><div><label>金額欄性質</label><label style="font-size:14px;color:var(--tx)"><input type="checkbox" id="orig" checked> 金額欄是原幣，依匯率換算成台幣</label></div></div>
    <div class="row"><label style="font-size:14px;color:var(--tx)"><input type="checkbox" id="allowdup"> 已有相同紀錄也匯入</label></div>
    <p class="mu" id="prev"></p>
    <button class="pri" id="doimp">匯入</button>
@@ -688,5 +688,5 @@ document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&$("add").classLis
 function tab(t){if($("add").classList.contains("modal")){edit=null;$("cancel").classList.add("hid");$("fa").value="";$("fn").value="";closeModal()}curTab=t;if(t==="add"&&!edit)$("fd").value=today();if(t==="set")refreshCats();document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));{$("fab").classList.toggle("hid",t!=="add");const SHOW={add:["list"],stat:["stat"],set:["data","set"]}[t]||[];["add","list","stat","data","set"].forEach(s=>$(s).classList.toggle("hid",!SHOW.includes(s)))}renderAll();scrollTo(0,0)}
 $("nav").onclick=e=>{const b=e.target.closest("button");if(b)tab(b.dataset.t)};
 function renderAll(){renderList();renderStat()}
-(async()=>{$("fcur").innerHTML=$("defcur").innerHTML=CURS.map(c=>`<option value="${c}">${c} ${CURN[c]}</option>`).join("");$("defcur").onchange=()=>{$("orig").checked=$("defcur").value!=="TWD"};$("fd").value=today();$("ld").value=today();await load();applyConfig();const mg=migrate();if(mg)await persist(mg);refreshCats();renderAll()})();
+(async()=>{$("fcur").innerHTML=$("defcur").innerHTML=CURS.map(c=>`<option value="${c}">${c} ${CURN[c]}</option>`).join("");$("fd").value=today();$("ld").value=today();await load();applyConfig();const mg=migrate();if(mg)await persist(mg);refreshCats();renderAll()})();
 </script></body></html>
