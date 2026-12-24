@@ -15,7 +15,7 @@ Collected 392 forum posts, hand-coded the 160 relevant ones, and used n-gram ana
 
 ## 2. Expense tracker
 A web tool I designed and keep improving: multi-currency conversion, custom categories, trip summaries and year-over-year comparison.
-[Live demo](https://chchch1999.github.io/project_dem/ledger-2026/) | [Code](https://github.com/chchch1999/ledger-2026)
+[Live demo](https://chchch1999.github.io/project_demo/ledger-2026/) | [Code](https://github.com/chchch1999/project_demo/ledger-2026)
 
 ## 3. What makes speakers shorten vowels?
 Statistical modeling of about 9,300 speech samples from Taipei and Kaohsiung speakers, using mixed-effects models in Labeled 9,667 speech samples from 31 Taipei and Kaohsiung speakers and analyzed 9,317 with mixed-effects models in R.
