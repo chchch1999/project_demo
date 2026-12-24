@@ -10,7 +10,7 @@ Collected 392 forum posts, hand-coded the 160 relevant ones, and used n-gram ana
 ## 2. Expense tracker
 A web tool I designed and keep improving: multi-currency conversion, custom categories, trip summaries and year-over-year comparison.
 [Live demo](https://chchch1999.github.io/project_demo/ledger-2026/index.html) |
-[Dummy data](https://chchch1999.github.io/project_demo/ledger-2026/記帳範例資料_2025-2026.csv) To try it, import the sample data in 設定 → 匯入 CSV 
+[Dummy data](https://chchch1999.github.io/project_demo/ledger-2026/%E8%A8%98%E5%B8%B3%E7%AF%84%E4%BE%8B%E8%B3%87%E6%96%99_2025-2026.csv) To try it, import the sample data in 設定 → 匯入 CSV 
 [Code](https://github.com/chchch1999/project_demo/ledger-2026)
 
 ## 3. What makes speakers shorten vowels?
