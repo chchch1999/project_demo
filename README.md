@@ -1,9 +1,3 @@
-# Chieh-Ching's Project Repository
-
-This repository contains four projects, each with different focuses, ranging from corpus analysis to object-oriented programming, data science and a small web tool.
-
-## Projects
-
 # Chieh-Ching Chen | Data Analysis Portfolio
 
 I turn messy text, speech and behavioral data into clear findings. Tools: R, Python.
@@ -15,10 +9,12 @@ Collected 392 forum posts, hand-coded the 160 relevant ones, and used n-gram ana
 
 ## 2. Expense tracker
 A web tool I designed and keep improving: multi-currency conversion, custom categories, trip summaries and year-over-year comparison.
-[Live demo](https://chchch1999.github.io/project_demo/ledger-2026/) | [Code](https://github.com/chchch1999/project_demo/ledger-2026)
+[Live demo](https://chchch1999.github.io/project_demo/ledger-2026/index.html) |
+[Dummy data](https://chchch1999.github.io/project_demo/ledger-2026/記帳範例資料_2025-2026.csv) To try it, import the sample data in 設定 → 匯入 CSV 
+[Code](https://github.com/chchch1999/project_demo/ledger-2026)
 
 ## 3. What makes speakers shorten vowels?
-Statistical modeling of about 9,300 speech samples from Taipei and Kaohsiung speakers, using mixed-effects models in Labeled 9,667 speech samples from 31 Taipei and Kaohsiung speakers and analyzed 9,317 with mixed-effects models in R.
+Labeled 9,667 speech samples from 31 Taipei and Kaohsiung speakers and analyzed 9,317 with mixed-effects models in R.
 **Finding:** about half of the vowels were shortened to a single sound. Stress had the largest effect, more than word type or word frequency. Gender and region did not consistently affect how much speakers reduced the vowel.
 [Analysis](https://chchch1999.github.io/project_demo/thesis_analysis/Diphthong-reduction-Analysis.html)
 
