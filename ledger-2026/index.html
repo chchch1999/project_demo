@@ -43,6 +43,20 @@ textarea{width:100%;min-height:150px;font-family:ui-monospace,monospace;font-siz
 .pt{font-weight:600;margin:4px 0 0}.lg [data-l]{cursor:default}
 details>summary{cursor:pointer}
 summary.h3s{font-size:16px;font-weight:600}
+.kh{font-weight:600;font-size:15px;margin:6px 0 8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.kc{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;background:var(--card)}.kc[data-k]{cursor:pointer}.kc[data-k]:hover{background:var(--ac2)}
+.kc .kl{font-size:12px;color:var(--mu)}.kc .kv{font-size:22px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap}.kc .ks{font-size:12px;color:var(--mu)}
+.up{color:var(--rd)}.down{color:#2a9d8f}
+.seg{display:flex;gap:4px;background:var(--ac2);padding:4px;border-radius:10px;margin:0 0 14px}
+.seg button{flex:1;min-width:0;border:none;background:transparent;padding:7px 2px;border-radius:8px;color:var(--tx)}.seg button.on{background:var(--card);color:var(--ac);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.bh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.bh h3{margin:0!important;flex:1}.bh select,.bh button{padding:4px 8px;font-size:13px}
+details.tb{margin-top:8px}details.tb>summary{font-size:13px;color:var(--ac);list-style:none;padding:4px 0}details.tb>summary::-webkit-details-marker{display:none}details.tb>summary::before{content:"▸ "}details.tb[open]>summary::before{content:"▾ "}
+.dw{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.dw svg{flex:none}.bl{flex:1;min-width:230px}
+.br{display:grid;grid-template-columns:10px minmax(3.5em,auto) 1fr auto 2.8em;gap:8px;align-items:center;padding:5px 4px;font-size:14px;border-radius:6px}.br[data-c]{cursor:pointer}.br[data-c]:hover{background:var(--ac2)}
+.bb{height:8px;background:var(--bd);border-radius:4px;overflow:hidden}.bb i{display:block;height:100%;border-radius:4px}
+.bv{text-align:right;font-variant-numeric:tabular-nums}.bp{text-align:right;color:var(--mu);font-size:12px}
+.lgd{font-size:12px;color:var(--mu);margin:0 0 4px}.lgd span{margin-right:12px;white-space:nowrap;display:inline-flex;gap:4px;align-items:center}
 .blk[open]>summary.h3s{margin-bottom:10px}
 .blk{border:1px solid var(--bd);border-radius:12px;padding:12px;margin:0 0 16px}.blk h3{margin:0 0 8px;font-size:16px}.rn{margin:6px 0 0}
 .tr h4{margin:14px 0 6px;font-size:15px}.tr ul{margin:0;padding-left:20px}.tr li{margin:4px 0;line-height:1.55}
@@ -89,56 +103,46 @@ summary.h3s{font-size:16px;font-weight:600}
 
 
 <section id="stat" class="card hid">
- <div class="row"><div><label>年份</label><select id="sy"></select></div><div><label>月份</label><select id="sm"></select></div><div style="align-self:flex-end"><label style="display:flex;gap:6px;align-items:center;font-size:14px;color:var(--tx)"><input type="checkbox" id="sortamt"> 類別依金額大小排序（大→小）</label></div></div>
- <details class="blk" open>
-  <summary class="h3s"><span id="b1h"></span></summary>
-  <div class="pies"><div><b id="p1h"></b><div id="p1"></div></div></div>
-  <div class="sc"><table id="t1"></table></div>
- </details>
- <details class="blk">
-  <summary class="h3s"><span id="b2h"></span></summary>
-  <div class="row"><div><label>大類</label><select id="sc"></select></div></div>
-  <div class="pies"><div><b id="p2h"></b><div id="p2"></div></div></div>
-  </details>
- <details class="blk">
-  <summary class="h3s"><span id="b3h"></span></summary>
-  <div class="row"><div><label>大類</label><select id="sc3"></select></div></div>
- <button id="pk3" style="margin:6px 0 4px"></button><div id="ch3"></div>
- <b id="t2h" style="display:block;margin:12px 0 6px"></b>
-  <div class="sc"><table id="t2"></table></div>
- </details>
- <details class="blk">
-  <summary class="h3s"><span id="b4h"></span></summary>
-  <div class="row"><div><label>年份</label><select id="tyr"></select></div></div>
-  <b style="display:block;margin:10px 0 4px">各旅程總花費</b>
-  <div id="ch6a"></div>
-  <b style="display:block;margin:14px 0 4px">各旅程各細項花費</b>
-  <button id="pk6" style="margin:2px 0 4px"></button><div id="ch6b"></div>
-  <b style="display:block;margin:14px 0 6px">旅程花費表</b>
-  <div class="sc"><table id="tt"></table></div>
- </details>
- <details class="blk">
-  <summary class="h3s"><span id="b5h"></span></summary>
-  <b id="mch" style="display:block;margin:6px 0"></b>
-  <button id="pk4" style="margin:6px 0 4px"></button><div id="ch4a"></div>
-  <div class="sc"><table id="mc"></table></div>
-  <b id="mih" style="display:block;margin:14px 0 6px"></b>
-  <div id="ch4b"></div>
-  <div class="sc"><table id="mi"></table></div>
- </details>
- <details class="blk">
-  <summary class="h3s"><span id="b6h">6. 各年度比較（支出與收入）</span></summary><div id="yad">
-   <b style="display:block;margin:10px 0 6px">支出</b><button id="pk5" style="margin:6px 0 4px"></button><div id="ch5a"></div><div class="sc"><table id="ya"></table></div>
-   <b style="display:block;margin:14px 0 6px">收入（與支出對照）</b><div id="ch5b"></div><div class="sc"><table id="yi"></table></div>
-  </div>
- </details>
- <details class="blk">
-  <summary class="h3s"><span id="b7h"></span></summary>
+ <div class="row"><div><label>年份</label><select id="sy"></select></div><div><label>月份</label><select id="sm"></select></div><div style="align-self:flex-end"><label style="display:flex;gap:6px;align-items:center;font-size:14px;color:var(--tx)"><input type="checkbox" id="sortamt"> 依金額排序</label></div></div>
+ <div id="kpi"></div>
+ <div class="seg" id="stabs"><button data-v="m" class="on">本月</button><button data-v="t">趨勢</button><button data-v="r">旅程</button><button data-v="y">年度</button><button data-v="a">AI</button></div>
+
+ <div class="sv" data-v="m">
+  <div class="blk"><h3 id="b1h">支出分布</h3><b id="p1h" class="hid"></b><div id="p1"></div>
+   <details class="tb"><summary>顯示明細表</summary><div class="sc"><table id="t1"></table></div></details></div>
+  <div class="blk"><div class="bh"><h3 id="b2h">細項</h3><select id="sc"></select></div><b id="p2h" class="hid"></b><div id="p2"></div>
+   <div class="bh" style="margin-top:14px"><h3 id="b3h" style="font-size:14px">全年逐月</h3><button id="pk3"></button></div><div id="ch3"></div>
+   <details class="tb"><summary>顯示明細表</summary><b id="t2h" class="hid"></b><div class="sc"><table id="t2"></table></div></details></div>
+ </div>
+
+ <div class="sv hid" data-v="t">
+  <div class="blk"><h3 id="b5h">收入與支出</h3><b id="mih" class="hid"></b><div id="ch4b"></div>
+   <details class="tb"><summary>顯示明細表</summary><div class="sc"><table id="mi"></table></div></details></div>
+  <div class="blk"><div class="bh"><h3>各類別逐月</h3><button id="pk4"></button></div><b id="mch" class="hid"></b><div id="ch4a"></div>
+   <details class="tb"><summary>顯示明細表</summary><div class="sc"><table id="mc"></table></div></details>
+   <p class="mu rn">旅遊支出不列在這裡，請看「旅程」。</p></div>
+ </div>
+
+ <div class="sv hid" data-v="r">
+  <div class="blk"><div class="bh"><h3 id="b4h">總花費</h3><select id="tyr"></select></div><div id="ch6a"></div></div>
+  <div class="blk"><div class="bh"><h3>各細項</h3><button id="pk6"></button></div><div id="ch6b"></div>
+   <details class="tb"><summary>顯示明細表</summary><div class="sc"><table id="tt"></table></div></details></div>
+ </div>
+
+ <div class="sv hid" data-v="y"><div id="yad">
+  <div class="blk"><h3 id="b6h">收入與支出</h3><div id="ch5b"></div>
+   <details class="tb"><summary>顯示明細表</summary><div class="sc"><table id="yi"></table></div></details></div>
+  <div class="blk"><div class="bh"><h3>各類別</h3><button id="pk5"></button></div><div id="ch5a"></div>
+   <details class="tb"><summary>顯示明細表</summary><div class="sc"><table id="ya"></table></div></details></div>
+ </div></div>
+
+ <div class="sv hid" data-v="a">
+  <div class="blk"><h3 id="b7h">AI 分析</h3>
   <p class="mu">複製後貼到你自己的 AI 帳戶進行分析</p>
   <textarea id="ptxt" readonly style="width:100%;height:180px;font-size:12px"></textarea>
   <div class="row" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" onclick="copyPrompt()">複製提示詞</button><button type="button" onclick="openAI('https://claude.ai/new')">開啟 Claude</button><button type="button" onclick="openAI('https://chatgpt.com/')">開啟 ChatGPT</button></div>
-  <p class="mu" id="pmsg"></p>
- </details>
+  <p class="mu" id="pmsg"></p></div>
+ </div>
 </section>
 
 <section id="data" class="hid">
@@ -273,6 +277,23 @@ function canon(c,s){const k=(c||"").trim().toLowerCase();const m=Object.entries(
 function tripUI(){$("tr").classList.toggle("hid",$("fc").value!=="旅遊")}
 function fillTrips(v){$("ft").innerHTML='<option value="">（不指定旅程）</option>'+(S.trips||[]).map(t=>`<option>${esc(t)}</option>`).join("");$("ft").value=v||""}
 const PAL=["#2f6f5e","#e0a030","#c4584a","#4a7fb5","#8a63b0","#d98cab","#6fa84a","#8c8c8c","#2aa3a3","#b5793d"];
+/* 每個大類固定顏色，所有圖表一致 */
+const CATCOL={"餐費":"#e0a030","住房":"#4a7fb5","交通":"#2aa3a3","購物":"#d98cab","娛樂":"#8a63b0","醫療":"#c4584a","旅遊":"#2f6f5e","其他":"#8c8c8c","收入":"#2a9d8f","自我成長":"#b5793d"};
+function catColor(c){if(CATCOL[c])return CATCOL[c];const k=Object.keys(S.cats).filter(x=>!CATCOL[x]),i=k.indexOf(c);return PAL[(i<0?0:i+6)%PAL.length]}
+const SUBPAL=["#4a7fb5","#e0a030","#c4584a","#2aa3a3","#8a63b0","#d98cab","#6fa84a","#b5793d","#2f6f5e","#8c8c8c"];
+function subColor(c,s){const i=(S.cats[c]||[]).indexOf(s);return SUBPAL[(i<0?(S.cats[c]||[]).length+String(s).length:i)%SUBPAL.length]}
+/* 環形圖＋比例條清單。cat 為 null 時畫大類，否則畫該大類的細項 */
+function donut(d,cat){d=d.filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+ if(d.length>8){const r=d.slice(7).reduce((s,x)=>s+x[1],0);d=d.slice(0,7).concat([["其餘",r]])}
+ if(!cat&&!S.sortAmt){const o=d.filter(x=>x[0]!=="其餘").sort((a,b)=>catRank(a[0])-catRank(b[0]));d=o.concat(d.filter(x=>x[0]==="其餘"))}
+ const T=d.reduce((s,x)=>s+x[1],0);if(!T)return '<p class="mu">此期間沒有支出</p>';
+ const R=70,C=2*Math.PI*R,col=l=>l==="其餘"?"#bbb":cat?subColor(cat,l):catColor(l),mx=Math.max(...d.map(x=>x[1]));
+ let off=0,h="",lg="";
+ d.forEach(([l,v])=>{const f=v/T,len=f*C,da=`data-l="${esc(l)}" data-v="${fmt(v)}" data-p="${(f*100).toFixed(1)}"`;
+  h+=`<circle cx="90" cy="90" r="${R}" fill="none" stroke="${col(l)}" stroke-width="24" stroke-dasharray="${Math.max(len-1.2,0.6)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)" ${da}></circle>`;off+=len;
+  const ck=l==="其餘"?"":cat?`data-c="${esc(cat)}" data-s="${esc(l)}"`:`data-c="${esc(l)}"`;
+  lg+=`<div class="br" ${ck}><span class="sw" style="background:${col(l)}"></span><span>${esc(l)}</span><span class="bb"><i style="width:${(v/mx*100).toFixed(1)}%;background:${col(l)}"></i></span><span class="bv">${fmt(v)}</span><span class="bp">${Math.round(f*100)}%</span></div>`});
+ return `<div class="dw"><svg viewBox="0 0 180 180" width="170" height="170">${h}<text x="90" y="84" text-anchor="middle" font-size="12" fill="currentColor" opacity=".65">合計</text><text x="90" y="104" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">${fmt(T)}</text></svg><div class="bl">${lg}</div></div>`}
 function pie(d,lab,isCat){d=d.filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);if(d.length>10){const r=d.slice(9).reduce((s,x)=>s+x[1],0);d=d.slice(0,9).concat([["其餘",r]])}else if(isCat&&!S.sortAmt)d.sort((a,b)=>catRank(a[0])-catRank(b[0]));
  const T=d.reduce((s,x)=>s+x[1],0);if(!T)return '<p class="mu">此期間沒有支出</p>';
  let a=-Math.PI/2,h="",lg="";
@@ -365,7 +386,7 @@ const COL_EXP="#e76f51",COL_INC="#2a9d8f";
 function niceMax(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v))),f=v/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p}
 const axFmt=v=>v>=10000?(+(v/10000).toFixed(1))+"萬":v>=1000?(+(v/1000).toFixed(1))+"k":String(Math.round(v));
 /* 橫向長條圖：每個項目（類別／細項／支出／收入）各自一根 bar，不堆疊。rows:[{l,t}]  series:[{name,color,v:[]}] */
-function hbarChart(rows,series,lw){
+function hbarChart(rows,series,lw,noVal){
  if(!series.length||!series.some(s=>s.v.some(x=>x>0)))return '<p class="mu">這個範圍沒有資料（或沒有勾選任何項目）</p>';
  const LW=lw||64,TW=560,RW=70,W=LW+TW+RW,bh=13,gap=12,top=22,n=series.length,rh=n*(bh+2)+gap,H=top+rows.length*rh+4;
  const mx=niceMax(Math.max(...series.flatMap(x=>x.v),1));
@@ -375,11 +396,29 @@ function hbarChart(rows,series,lw){
   s+=`<text x="${LW-8}" y="${y0+(n*(bh+2))/2+3}" text-anchor="end" font-size="11" fill="currentColor">${esc(r.l)}</text>`;
   series.forEach((sr,j)=>{const v=sr.v[i]||0,w=v/mx*TW,y=y0+j*(bh+2);
    s+=`<rect x="${LW}" y="${y}" width="${v?Math.max(w,1):0}" height="${bh}" fill="${sr.color}" rx="2" data-tip="${esc(`${r.t}\n${sr.name} NT$ ${fmt(v)}`)}"/>`;
-   if(v)s+=`<text x="${LW+w+4}" y="${y+bh-3}" font-size="10" fill="currentColor" opacity=".85">${fmt(v)}</text>`});
+   if(v&&!noVal)s+=`<text x="${LW+w+4}" y="${y+bh-3}" font-size="10" fill="currentColor" opacity=".85">${fmt(v)}</text>`});
   if(i<rows.length-1)s+=`<line x1="8" y1="${y0+rh-gap/2}" x2="${W-8}" y2="${y0+rh-gap/2}" stroke="currentColor" opacity=".07"/>`});
  s+=`</svg>`;
  const lg=series.map(sr=>`<span style="margin-right:12px;white-space:nowrap"><span class="sw" style="background:${sr.color}"></span>${esc(sr.name)}</span>`).join("");
  return `<div class="mu" style="margin:2px 0 6px">${lg}</div><div class="sc">${s}</div>`}
+/* 直條圖／折線圖：labels:[{l,t}]  series:[{name,color,v:[]}]  type:"bar"|"line"；數字滑過或點一下才顯示 */
+function niceStep(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v))),f=v/p;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p}
+function vchart(labels,series,type){
+ if(!series.length||!series.some(s=>s.v.some(x=>x>0)))return '<p class="mu">這個範圍沒有資料（或沒有勾選任何項目）</p>';
+ const W=420,H=220,L=38,Rm=6,Tp=10,B=24,PW=W-L-Rm,PH=H-Tp-B,n=labels.length,gw=PW/n;
+ const raw=Math.max(...series.flatMap(x=>x.v),1),st=niceStep(raw/4),nt=Math.max(1,Math.ceil(raw/st)),mx=st*nt,Y=v=>Tp+PH*(1-v/mx);
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:560px;display:block">`;
+ for(let i=0;i<=nt;i++){const y=Tp+PH*i/nt;s+=`<line x1="${L}" y1="${y}" x2="${W-Rm}" y2="${y}" stroke="currentColor" opacity="${i===nt?.25:.1}"/><text x="${L-5}" y="${y+4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".6">${axFmt(st*(nt-i))}</text>`}
+ labels.forEach((r,i)=>{const t=String(r.l),lb=t.length>8?t.slice(0,7)+"…":t;s+=`<text x="${L+gw*(i+.5)}" y="${H-7}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".75">${esc(lb)}</text>`});
+ if(type==="line"){series.forEach(sr=>{const pts=sr.v.map((v,i)=>[L+gw*(i+.5),Y(v||0)]);
+   s+=`<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="${sr.color}" stroke-width="2.2" stroke-linejoin="round"/>`;
+   pts.forEach((p,i)=>{const tip=esc(`${labels[i].t}\n${sr.name} NT$ ${fmt(sr.v[i]||0)}`);s+=`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${sr.color}"/><circle cx="${p[0]}" cy="${p[1]}" r="9" fill="transparent" data-tip="${tip}"/>`})})}
+ else{const k=series.length,bw=Math.min(18,gw*.78/k);
+  labels.forEach((r,i)=>{const x0=L+gw*i+(gw-bw*k)/2;series.forEach((sr,j)=>{const v=sr.v[i]||0;if(!v)return;
+   s+=`<rect x="${x0+j*bw}" y="${Y(v)}" width="${Math.max(bw-1.5,1)}" height="${PH*v/mx}" rx="2" fill="${sr.color}" data-tip="${esc(`${r.t}\n${sr.name} NT$ ${fmt(v)}`)}"/>`})})}
+ s+=`</svg>`;
+ const lg=series.length>1?series.map(sr=>`<span><span class="sw" style="background:${sr.color}"></span>${esc(sr.name)}</span>`).join(""):"";
+ return (lg?`<div class="lgd">${lg}</div>`:"")+`<div class="sc">${s}</div>`}
 /* 勾選要顯示哪些項目的視窗 */
 let PK=null;
 function openPicker(title,names,selected,done){PK={done};$("pkt").textContent=title;
@@ -393,15 +432,15 @@ document.addEventListener("keydown",ev=>{if(ev.key==="Escape")$("pk").classList.
 function saveSel(){persist([]);renderStat()}
 function renderCharts(y,c){
  S.chartSel??={cats:null,subs:{}};
- const months=Array.from({length:12},(_,i)=>({l:`${i+1}月`,t:`${y}-${String(i+1).padStart(2,"0")}`}));
+ const months=Array.from({length:12},(_,i)=>({l:`${i+1}`,t:`${y}-${String(i+1).padStart(2,"0")}`}));
  const yrs=[...new Set(S.entries.map(e=>e.d.slice(0,4)))].sort(),yrows=yrs.map(v=>({l:v,t:v+" 年"}));
  const mi=e=>+e.d.slice(5,7)-1;
  // 第 3 塊：所選大類的各細項逐月（每個細項一根 bar）
  {const by={},tot={};S.entries.filter(e=>e.c===c&&e.d.startsWith(y)).forEach(e=>{const r=by[e.s]??=Array(12).fill(0);r[mi(e)]+=e.a;tot[e.s]=(tot[e.s]||0)+e.a});
   const names=[...new Set([...(S.cats[c]||[]),...Object.keys(by)])].sort((a,b)=>(tot[b]||0)-(tot[a]||0));
   const sel=S.chartSel.subs[c],pick=sel?names.filter(x=>sel.includes(x)):names.filter(x=>tot[x]).slice(0,3);
-  $("ch3").innerHTML=hbarChart(months,pick.map(x=>({name:x,color:PAL[names.indexOf(x)%PAL.length],v:by[x]||Array(12).fill(0)})));
-  $("pk3").textContent=`選擇要顯示的細項（${pick.length}／${names.length}）`;
+  $("ch3").innerHTML=vchart(months,pick.map(x=>({name:x,color:subColor(c,x),v:by[x]||Array(12).fill(0)})),"line");
+  $("pk3").textContent=`細項 ${pick.length}／${names.length} ▾`;
   $("pk3").onclick=()=>openPicker(`選擇「${c}」要顯示的細項`,names,pick,v=>{S.chartSel.subs[c]=v;saveSel()})}
  // 第 4、5 塊：各大類（每個類別一根 bar）與收入／支出對照
  {const tAll={},tY={},byM={},byY={},ex=Array(12).fill(0),inc=Array(12).fill(0),exY={},incY={};
@@ -409,15 +448,15 @@ function renderCharts(y,c){
    if(isInc(e)){incY[yy]=(incY[yy]||0)+e.a;if(yy===y)inc[mi(e)]+=e.a;return}
    tAll[e.c]=(tAll[e.c]||0)+e.a;const o=byY[e.c]??={};o[yy]=(o[yy]||0)+e.a;exY[yy]=(exY[yy]||0)+e.a;
    if(yy===y&&e.c!=="旅遊"){tY[e.c]=(tY[e.c]||0)+e.a;(byM[e.c]??=Array(12).fill(0))[mi(e)]+=e.a;ex[mi(e)]+=e.a}});
-  const names=sortCats(Object.keys(tAll),tAll),col=k=>PAL[names.indexOf(k)%PAL.length];
+  const names=sortCats(Object.keys(tAll),tAll),col=catColor;
   const pickFrom=t=>{const sel=S.chartSel.cats;return sel?names.filter(k=>sel.includes(k)&&t[k]):names.filter(k=>t[k]).sort((a,b)=>t[b]-t[a]).slice(0,3)};
   const p4=pickFrom(tY),p5=pickFrom(tAll),done=v=>{S.chartSel.cats=v;saveSel()};
-  $("ch4a").innerHTML=hbarChart(months,p4.map(k=>({name:k,color:col(k),v:byM[k]})));
-  $("pk4").textContent=`選擇要顯示的類別（${p4.length}／${names.length}）`;$("pk4").onclick=()=>openPicker("選擇要顯示的類別",names,p4,done);
-  $("ch4b").innerHTML=hbarChart(months,[{name:"支出（不含旅遊）",color:COL_EXP,v:ex},{name:"收入",color:COL_INC,v:inc}]);
-  $("ch5a").innerHTML=hbarChart(yrows,p5.map(k=>({name:k,color:col(k),v:yrs.map(v=>byY[k][v]||0)})));
-  $("pk5").textContent=`選擇要顯示的類別（${p5.length}／${names.length}）`;$("pk5").onclick=()=>openPicker("選擇要顯示的類別",names,p5,done);
-  $("ch5b").innerHTML=hbarChart(yrows,[{name:"支出",color:COL_EXP,v:yrs.map(v=>exY[v]||0)},{name:"收入",color:COL_INC,v:yrs.map(v=>incY[v]||0)}])}}
+  $("ch4a").innerHTML=vchart(months,p4.map(k=>({name:k,color:col(k),v:byM[k]})),"line");
+  $("pk4").textContent=`類別 ${p4.length}／${names.length} ▾`;$("pk4").onclick=()=>openPicker("選擇要顯示的類別",names,p4,done);
+  $("ch4b").innerHTML=vchart(months,[{name:"支出（不含旅遊）",color:COL_EXP,v:ex},{name:"收入",color:COL_INC,v:inc}],"bar");
+  $("ch5a").innerHTML=vchart(yrows,p5.map(k=>({name:k,color:col(k),v:yrs.map(v=>byY[k][v]||0)})),"bar");
+  $("pk5").textContent=`類別 ${p5.length}／${names.length} ▾`;$("pk5").onclick=()=>openPicker("選擇要顯示的類別",names,p5,done);
+  $("ch5b").innerHTML=vchart(yrows,[{name:"支出",color:COL_EXP,v:yrs.map(v=>exY[v]||0)},{name:"收入",color:COL_INC,v:yrs.map(v=>incY[v]||0)}],"bar")}}
 /* ---------- 旅程比較 ---------- */
 function renderTrips(){
  S.chartSel??={cats:null,subs:{}};
@@ -425,7 +464,7 @@ function renderTrips(){
  const yrs=[...new Set(T.map(e=>e.d.slice(0,4)))].sort().reverse(),cur=$("tyr").value;
  $("tyr").innerHTML='<option value="">全部年份</option>'+yrs.map(v=>`<option ${v===cur?"selected":""}>${v}</option>`).join("");
  const one=cur&&yrs.includes(cur),L=one?T.filter(e=>e.d.startsWith(cur)):T;
- $("b4h").textContent=`4. 旅程比較（${one?cur+" 年":"全部年份"}）`;
+ $("b4h").textContent="總花費";
  const tr={};L.forEach(e=>{const k=e.t||"（未指定）",o=tr[k]??={tot:0,subs:{},min:e.d,max:e.d};o.tot+=e.a;o.subs[e.s]=(o.subs[e.s]||0)+e.a;if(e.d<o.min)o.min=e.d;if(e.d>o.max)o.max=e.d});
  const names=Object.keys(tr).sort((a,b)=>S.sortAmt?tr[b].tot-tr[a].tot:(tr[a].min<tr[b].min?1:-1));
  if(!names.length){$("ch6a").innerHTML="";$("ch6b").innerHTML="";$("pk6").textContent="選擇要顯示的細項";$("tt").innerHTML='<tr><td class="mu">這個範圍沒有旅遊紀錄</td></tr>';return}
@@ -433,10 +472,10 @@ function renderTrips(){
  const base=S.cats["旅遊"]||[],subCols=[...base.filter(s=>used.has(s)),...[...used].filter(s=>!base.includes(s))];
  const days=k=>Math.round((new Date(tr[k].max)-new Date(tr[k].min))/864e5)+1;
  const rows=names.map(k=>({l:k,t:`${k}（${tr[k].min} ~ ${tr[k].max}）`}));
- $("ch6a").innerHTML=hbarChart(rows,[{name:"總花費",color:PAL[0],v:names.map(k=>tr[k].tot)}],110);
+ const on=names.slice().reverse(),orows=on.map(k=>({l:k,t:`${k}（${tr[k].min} ~ ${tr[k].max}）`}));$("ch6a").innerHTML=vchart(orows,[{name:"總花費",color:catColor("旅遊"),v:on.map(k=>tr[k].tot)}],"bar");
  const sel=S.chartSel.tsubs,pick=sel?subCols.filter(s=>sel.includes(s)):subCols;
- $("ch6b").innerHTML=hbarChart(rows,pick.map(s=>({name:s,color:PAL[subCols.indexOf(s)%PAL.length],v:names.map(k=>tr[k].subs[s]||0)})),110);
- $("pk6").textContent=`選擇要顯示的細項（${pick.length}／${subCols.length}）`;
+ $("ch6b").innerHTML=vchart(orows,pick.map(s=>({name:s,color:subColor("旅遊",s),v:on.map(k=>tr[k].subs[s]||0)})),"bar");
+ $("pk6").textContent=`細項 ${pick.length}／${subCols.length} ▾`;
  $("pk6").onclick=()=>openPicker("選擇要顯示的細項",subCols,pick,v=>{S.chartSel.tsubs=v;saveSel()});
  let t=`<tr><th>旅程</th><th>期間</th><th>天數</th>${subCols.map(s=>`<th>${esc(s)}</th>`).join("")}<th>合計</th><th>日均</th></tr>`;
  const colT=subCols.map(()=>0);let gt=0,gd=0;
@@ -459,6 +498,15 @@ function renderStat(){
  const T=ex.reduce((s,e)=>s+e.a,0),inc=L.filter(isInc).reduce((s,e)=>s+e.a,0);
  const g={};ex.forEach(e=>{(g[e.c]??={t:0,s:{}}).t+=e.a;g[e.c].s[e.s]=(g[e.c].s[e.s]||0)+e.a});
  T1CATS=Object.keys(g);
+ {/* 數字卡片：支出、收入、結餘、與上一期比較 */
+  const pp=mo?(+mo===1?(y-1)+"-12":y+"-"+String(+mo-1).padStart(2,"0")):String(y-1);
+  const pT=S.entries.filter(e=>e.d.startsWith(pp)&&!isInc(e)).reduce((s,e)=>s+e.a,0),bal=inc-T;
+  const pct=pT?Math.round((T-pT)/pT*100):null;
+  const card=(l,v,cls,k,sub)=>`<div class="kc"${k?` data-k="${k}"`:""}><div class="kl">${l}</div><div class="kv ${cls||""}">${v}</div>${sub?`<div class="ks">${sub}</div>`:""}</div>`;
+  $("kpi").innerHTML=`<div class="kh">${mo?`${y} 年 ${+mo} 月`:`${y} 年`}</div><div class="kpis">`+
+   card("支出",fmt(T),"","exp",`${ex.length} 筆`)+card("收入",fmt(inc),"","inc")+
+   card("結餘",fmt(bal),bal<0?"up":"",null,inc?`收入的 ${Math.round(bal/inc*100)}%`:"")+
+   card(mo?"支出比上月":"支出比去年",pct==null?"—":(pct>0?"▲ ":pct<0?"▼ ":"")+Math.abs(pct)+"%",pct>0?"up":pct<0?"down":"",null,pT?`${mo?"上月":"去年"} ${fmt(pT)}`:"")+`</div>`}
  let h=`<tr><th>${pre} 類別</th><th>金額</th><th>占比</th></tr>`;
  sortCats(Object.keys(g),Object.fromEntries(Object.entries(g).map(([k,v])=>[k,v.t]))).map(c=>[c,g[c]]).forEach(([c,v])=>{h+=`<tr class="big clk" data-c="${esc(c)}" data-s=""><td><span class="tg" data-tg="${esc(c)}">${EXP1.has(c)?"▾":"▸"}</span>${esc(c)}</td><td>${fmt(v.t)}</td><td>${T?Math.round(v.t/T*100):0}%</td></tr>`;
   (EXP1.has(c)?Object.entries(v.s):[]).sort((a,b)=>b[1]-a[1]).forEach(([s,n])=>h+=`<tr class="clk" data-c="${esc(c)}" data-s="${esc(s)}"><td class="sub">${esc(s)}</td><td>${fmt(n)}</td><td>${v.t?Math.round(n/v.t*100):0}%</td></tr>`)});
@@ -473,8 +521,8 @@ function renderStat(){
   h2+=`<tr><td class="clk" data-s="${esc(s)}" data-m="">${esc(s)}</td>${r.map((v,i)=>v?`<td class="clk" data-s="${esc(s)}" data-m="${i+1}">${fmt(v)}</td>`:'<td><span class="mu">·</span></td>').join("")}<td class="clk" data-s="${esc(s)}" data-m=""><b>${fmt(t)}</b></td><td>${act?fmt(t/act):"·"}</td></tr>`});
  $("t2").innerHTML=h2+`<tr class="big"><td class="clk" data-s="" data-m="">小計</td>${ct.map((v,i)=>v?`<td class="clk" data-s="" data-m="${i+1}">${fmt(v)}</td>`:`<td>${fmt(v)}</td>`).join("")}<td class="clk" data-s="" data-m="">${fmt(ct.reduce((a,b)=>a+b,0))}</td><td></td></tr>`;
 $("sortamt").checked=!!S.sortAmt;
- try{$("b7h").textContent=`7. AI 趨勢分析（${pre}）`;$("ptxt").value=buildPrompt(y,mo);$("pmsg").textContent=""}catch(err){}
- $("b1h").textContent=`1. ${pre} 支出統整`;$("b2h").textContent=`2. ${pre} 中大額類別「${c}」各細項佔比`;$("b3h").textContent=`3. ${pre} 中大額類別「${c}」各細項逐月比較`;$("b5h").textContent=`5. ${y} 年各大類逐月比較（支出與收入，不含旅遊）`;
+try{$("b7h").textContent=`AI 分析（${pre}）`;$("ptxt").value=buildPrompt(y,mo);$("pmsg").textContent=""}catch(err){}
+ $("b1h").textContent="支出分布";$("b2h").textContent="細項";$("b3h").textContent=`${y} 年逐月`;$("b5h").textContent=`${y} 年收入與支出`;
  {/* 各年度類別比較 */
   const yrs=[...new Set(S.entries.map(e=>e.d.slice(0,4)))].sort(),byC={},tot={},ey={},iy={};
   S.entries.forEach(e=>{const yy=e.d.slice(0,4);if(isInc(e)){iy[yy]=(iy[yy]||0)+e.a;return}const o=byC[e.c]??={};o[yy]=(o[yy]||0)+e.a;tot[e.c]=(tot[e.c]||0)+e.a;ey[yy]=(ey[yy]||0)+e.a});
@@ -507,13 +555,21 @@ $("sortamt").checked=!!S.sortAmt;
   hi+=`<tr class="big"><td>收入合計</td>${imt.map((v,i)=>v?`<td class="clk" data-s="" data-m="${i+1}">${fmt(v)}</td>`:`<td>${fmt(v)}</td>`).join("")}<td class="clk" data-s="" data-m="">${fmt(si)}</td></tr>`;
   hi+=`<tr><td>結餘（收入－支出，不含旅遊）</td>${imt.map((v,i)=>{const b=v-mt[i];return `<td class="${b<0?"neg":""}">${v||mt[i]?fmt(b):"·"}</td>`}).join("")}<td class="${si-sm<0?"neg":""}">${fmt(si-sm)}</td></tr>`;
   $("mi").innerHTML=hi}
- $("p1h").textContent=`${pre} 各大類支出占比`;$("p1").innerHTML=pie(Object.entries(g).map(([k,v])=>[k,v.t]),pre+" 支出",true);
- {$("p2h").textContent=`${pre}「${c}」細項占比`;$("p2").innerHTML=pie(Object.entries(g[c]?.s||{}),`${pre}「${c}」`)}
+ $("p1h").textContent=`${pre} 各大類支出占比`;$("p1").innerHTML=donut(Object.entries(g).map(([k,v])=>[k,v.t]),null);
+ {$("p2h").textContent=`${pre}「${c}」細項占比`;$("p2").innerHTML=donut(Object.entries(g[c]?.s||{}),c)}
  try{renderCharts(y,c)}catch(err){}
  try{renderTrips()}catch(err){}
- syncSel()};
-function syncSel(){$("sc3").innerHTML=$("sc").innerHTML;$("sc3").value=$("sc").value}
-$("sc3").onchange=()=>{$("sc").value=$("sc3").value;renderStat()};
+ showStab()};
+/* 統計分頁切換 */
+let STAB="m";
+function showStab(){document.querySelectorAll("#stat .sv").forEach(x=>x.classList.toggle("hid",x.dataset.v!==STAB));document.querySelectorAll("#stabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===STAB))}
+$("stabs").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;STAB=b.dataset.v;showStab()};
+/* 環形圖清單、數字卡片：點一下看明細 */
+function curPre(){const y=$("sy").value,mo=$("sm").value;return y+(mo?"-"+mo:"")}
+$("p1").onclick=$("p2").onclick=ev=>{const r=ev.target.closest(".br[data-c]");if(!r)return;const pre=curPre(),c=r.dataset.c,s=r.dataset.s||"";
+ showDetail(`${pre} ${c}`+(s?"›"+s:""),()=>S.entries.filter(e=>e.d.startsWith(pre)&&!isInc(e)&&e.c===c&&(!s||e.s===s)))};
+$("kpi").onclick=ev=>{const k=ev.target.closest(".kc[data-k]");if(!k)return;const pre=curPre(),inc=k.dataset.k==="inc";
+ showDetail(`${pre} ${inc?"收入":"支出"}`,()=>S.entries.filter(e=>e.d.startsWith(pre)&&(inc?isInc(e):!isInc(e))))};
 $("sy").onchange=$("sm").onchange=()=>{const tc=topCat($("sy").value,$("sm").value);if(tc)$("sc").value=tc;renderStat()};
 $("sc").onchange=renderStat;
 $("sortamt").onchange=async()=>{S.sortAmt=$("sortamt").checked;await persist([]);refreshCats();renderAll()};
