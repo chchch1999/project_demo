@@ -17,6 +17,7 @@ nav button{flex:1;min-width:70px}
 button,input,select,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:7px 10px}
 button{cursor:pointer}
 button.on,button.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+a.btn{display:inline-block;font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:7px 10px;text-decoration:none}a.btn.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .row>*{flex:1;min-width:110px}
@@ -141,6 +142,9 @@ summary.h3s{font-size:16px;font-weight:600}
 </section>
 
 <section id="data" class="hid">
+ <div class="card"><b>範例資料</b>
+  <p class="mu">想先試用？下載虛構的 2025–2026 記帳資料，或直接載入到下方匯入區。</p>
+  <a class="btn pri" id="demodl" href="記帳範例資料_2025-2026.csv" download="記帳範例資料_2025-2026.csv">下載範例資料</a> <button id="demoload">載入到匯入區</button></div>
  <div class="card"><b>匯入 CSV</b>
   <input type="file" id="file" accept=".csv,.txt"><br><br>
   <textarea id="paste" placeholder="日期,金額,類別,細項,備註"></textarea>
@@ -558,6 +562,8 @@ function parseCSV(t){const R=[];let r=[],f="",q=false;t=t.replace(/^\uFEFF/,"");
  r.push(f);if(r.some(x=>x.trim()))R.push(r);return R}
 const FIELDS=[["d","日期",/日期|date|時間/i],["a","台幣金額",/台幣|twd|ntd|^(?!.*(原幣|當地|外幣)).*(金額|amount|價格|支出|花費)/i],["c","大類",/大類|類別|分類|category/i],["s","細項",/細項|子類|子分類|sub/i],["n","備註",/備註|說明|note|項目|名稱|memo/i],["o","原幣金額",/原幣|當地|外幣|local/i],["u","幣別",/幣別|幣種|currency/i],["r","匯率",/匯率|rate/i],["t","旅程",/旅程|trip/i]];
 $("file").onchange=async e=>{$("paste").value=await e.target.files[0].text()};
+/* 範例資料：直接讀同資料夾的 CSV 放進匯入區（本機用 file:// 開啟時瀏覽器會擋，改用下載） */
+$("demoload").onclick=async()=>{try{const r=await fetch("記帳範例資料_2025-2026.csv");if(!r.ok)throw 0;$("paste").value=await r.text();$("parse").onclick();$("map").scrollIntoView({behavior:"smooth",block:"start"});toast("已載入範例資料，按「匯入」即可")}catch(e){toast("無法直接載入，請按「下載範例資料」後再選擇檔案")}};
 $("parse").onclick=()=>{const R=parseCSV($("paste").value);if(R.length<2){toast("找不到資料");return}
  hdr=R[0].map(x=>x.trim());rows=R.slice(1);
  $("mapsel").innerHTML=FIELDS.map(([k,l,re])=>{const i=hdr.findIndex(x=>re.test(x));return `<div><label>${l}欄</label><select data-k="${k}"><option value="-1">（無）</option>${hdr.map((x,j)=>`<option value="${j}" ${j===i?"selected":""}>${esc(x)}</option>`).join("")}</select></div>`}).join("");
