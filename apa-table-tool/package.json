@@ -1,0 +1,8 @@
+{
+  "name": "apa-table-tool",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turn R model output into APA-style Word tables and check every cell",
+  "scripts": { "demo": "bash run_demo.sh" },
+  "dependencies": { "docx": "^9.8.1" }
+}

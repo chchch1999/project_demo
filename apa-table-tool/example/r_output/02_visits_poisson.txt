@@ -1,0 +1,14 @@
+Poisson estimation, Dep. Var.: monthly_visits
+Observations: 800
+Fixed-effects: store: 8
+Standard-errors: Clustered (store) 
+                        Estimate        Std. Error   z value    Pr(>|z|)
+age              -0.001234567890    0.001876543210  -0.65789     0.51061 
+app_user          0.176543210987    0.036543210987   4.83108  1.3579e-06 ***
+segmentfamily    -0.069876543210    0.035654321098  -1.95983    0.050015 .
+segmentstudent    0.298765432109    0.047654321098   6.26943  3.6237e-10 ***
+weekend_share    -0.112345678901    0.084567890123  -1.32847     0.18402 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+Log-Likelihood: -1,874.6   Adj. Pseudo R2: 0.084213
+           BIC: 3,836.1     Squared Cor.: 0.176542

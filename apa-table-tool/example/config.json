@@ -1,0 +1,221 @@
+{
+ "font": "Times New Roman",
+ "fontSize": 10,
+ "alpha": 0.05,
+ "docTitle": "Example Tables (Made-Up Data)",
+ "docTitleHeading": true,
+ "tocHint": false,
+ "toc": false,
+ "tables": [
+  {
+   "type": "regression",
+   "title": "Gamma Regression Predicting Monthly Spend (Main Effects)",
+   "note": "Made-up numbers for demonstration. N = 800 fictional customers. Log link. Grey, bold cells: p < .05 (unrounded).",
+   "columns": [
+    "Monthly spend"
+   ],
+   "sources": [
+    {
+     "file": "r_output/01_spend_gamma.txt",
+     "index": 0
+    }
+   ],
+   "rows": [
+    {
+     "label": "Intercept",
+     "key": "(Intercept)"
+    },
+    {
+     "label": "Age",
+     "key": "age",
+     "digits": 3
+    },
+    {
+     "label": "App user",
+     "key": "app_user"
+    },
+    {
+     "label": "Weekend share",
+     "key": "weekend_share"
+    },
+    {
+     "group": "Customer segment (vs. Office worker)"
+    },
+    {
+     "label": "Family",
+     "key": "segmentfamily",
+     "indent": true
+    },
+    {
+     "label": "Student",
+     "key": "segmentstudent",
+     "indent": true
+    }
+   ],
+   "fit": [
+    {
+     "label": "AIC",
+     "stat": "AIC"
+    },
+    {
+     "label": "BIC",
+     "stat": "BIC"
+    },
+    {
+     "label": "Log-likelihood",
+     "stat": "logLik"
+    },
+    {
+     "label": "Dispersion (σ²)",
+     "stat": "dispersion"
+    },
+    {
+     "label": "Residual df",
+     "stat": "dfResid"
+    }
+   ]
+  },
+  {
+   "type": "regression",
+   "title": "Gamma Regression Predicting Monthly Spend (App Use × Segment)",
+   "note": "Made-up numbers for demonstration. N = 800 fictional customers. Log link. Grey, bold cells: p < .05 (unrounded).",
+   "columns": [
+    "Monthly spend"
+   ],
+   "sources": [
+    {
+     "file": "r_output/01_spend_gamma.txt",
+     "index": 1
+    }
+   ],
+   "rows": [
+    {
+     "label": "Intercept",
+     "key": "(Intercept)"
+    },
+    {
+     "label": "Age",
+     "key": "age",
+     "digits": 3
+    },
+    {
+     "label": "App user",
+     "key": "app_user"
+    },
+    {
+     "label": "Weekend share",
+     "key": "weekend_share"
+    },
+    {
+     "group": "Customer segment (vs. Office worker)"
+    },
+    {
+     "label": "Family",
+     "key": "segmentfamily",
+     "indent": true
+    },
+    {
+     "label": "Student",
+     "key": "segmentstudent",
+     "indent": true
+    },
+    {
+     "group": "App user × Segment"
+    },
+    {
+     "label": "App user × Family",
+     "key": "app_user:segmentfamily",
+     "indent": true
+    },
+    {
+     "label": "App user × Student",
+     "key": "app_user:segmentstudent",
+     "indent": true
+    }
+   ],
+   "fit": [
+    {
+     "label": "AIC",
+     "stat": "AIC"
+    },
+    {
+     "label": "BIC",
+     "stat": "BIC"
+    },
+    {
+     "label": "Log-likelihood",
+     "stat": "logLik"
+    },
+    {
+     "label": "Dispersion (σ²)",
+     "stat": "dispersion"
+    },
+    {
+     "label": "Residual df",
+     "stat": "dfResid"
+    }
+   ]
+  },
+  {
+   "type": "regression",
+   "title": "Poisson Regression Predicting Monthly Visits (Store Fixed Effects)",
+   "note": "Made-up numbers for demonstration. N = 800 fictional customers in 8 fictional stores. Standard errors are clustered by store. A p-value that would round to .050 is printed with more decimals.",
+   "columns": [
+    "Monthly visits"
+   ],
+   "sources": [
+    {
+     "file": "r_output/02_visits_poisson.txt",
+     "parser": "fixest"
+    }
+   ],
+   "rows": [
+    {
+     "label": "Age",
+     "key": "age",
+     "digits": 3
+    },
+    {
+     "label": "App user",
+     "key": "app_user"
+    },
+    {
+     "label": "Weekend share",
+     "key": "weekend_share"
+    },
+    {
+     "group": "Customer segment (vs. Office worker)"
+    },
+    {
+     "label": "Family",
+     "key": "segmentfamily",
+     "indent": true
+    },
+    {
+     "label": "Student",
+     "key": "segmentstudent",
+     "indent": true
+    }
+   ],
+   "fit": [
+    {
+     "label": "Observations",
+     "stat": "fixest.obs"
+    },
+    {
+     "label": "Log-likelihood",
+     "stat": "fixest.logLik"
+    },
+    {
+     "label": "Adj. pseudo R²",
+     "stat": "fixest.r2",
+     "apaNoLeadingZero": true
+    },
+    {
+     "label": "BIC",
+     "stat": "fixest.bic"
+    }
+   ]
+  }
+ ]
+}

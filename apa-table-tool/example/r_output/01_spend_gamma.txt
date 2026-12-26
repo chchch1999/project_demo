@@ -1,0 +1,42 @@
+ Family: Gamma  ( log )
+Formula:          monthly_spend ~ age + app_user + segment + weekend_share
+Data: fake_customers
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+   8638.8    8671.6   -4312.4    8624.8       793 
+
+
+Dispersion estimate for Gamma family (sigma^2): 0.412 
+
+Conditional model:
+                        Estimate        Std. Error   z value    Pr(>|z|)
+(Intercept)       5.812345678901    0.084512345678  68.77511  < 2.22e-16 ***
+age               0.004812345678    0.002112345678   2.27820    0.022715 *
+app_user          0.213456789012    0.048123456789   4.43561  9.1813e-06 ***
+segmentfamily     0.305678901234    0.061234567890   4.99193  5.9778e-07 ***
+segmentstudent   -0.187654321098    0.058765432109  -3.19328   0.0014067 **
+weekend_share     0.091234567890    0.072345678901   1.26109     0.20728 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+ Family: Gamma  ( log )
+Formula:          monthly_spend ~ age + app_user * segment + weekend_share
+Data: fake_customers
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+   8635.8    8678.0   -4308.9    8617.8       791 
+
+
+Dispersion estimate for Gamma family (sigma^2): 0.408 
+
+Conditional model:
+                                 Estimate        Std. Error   z value    Pr(>|z|)
+(Intercept)                5.698765432109    0.091234567890  62.46279  < 2.22e-16 ***
+age                        0.004398765432    0.002245678901   1.95877     0.05014 .
+app_user                   0.108765432109    0.069876543210   1.55654     0.11958 
+segmentfamily              0.281234567890    0.073456789012   3.82857  0.00012889 ***
+segmentstudent            -0.254321098765    0.071234567890  -3.57019  0.00035672 ***
+weekend_share              0.088765432109    0.072198765432   1.22946      0.2189 
+app_user:segmentfamily     0.052345678901    0.118765432109   0.44075      0.6594 
+app_user:segmentstudent    0.243210987654    0.112345678901   2.16485      0.0304 *
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
