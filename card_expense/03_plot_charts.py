@@ -32,7 +32,7 @@ df = df[df["category"] != "其他"].copy()          # 每年 5–6 月暴增，�
 df["segment"] = df["segment"].str.replace("(含)", "", regex=False)
 df["month"] = pd.to_datetime(df["ym"].astype(str) + "01")
 
-# 比較期間（和 README 一致）
+# 分析期間（和 02_dashboard_tables_bigquery.sql、README 一致）
 START, END = 202510, 202609
 PERIOD = "2025/10–2026/09"
 now = df[df["ym"].between(START, END)]
@@ -80,17 +80,19 @@ def bar_chart(values, highlight, fmt, title, subtitle, note, filename, baseline=
 
 
 # ---- 圖 1：餐飲偏好指數 ----
-bar_chart(dining, ["25-30歲"], lambda v: f"{v:.0f}",
-          "25–30 歲花在餐飲的占比，是平均的 1.29 倍",
+target = ["25-30歲", "30-35歲"]
+target_index = (table.loc[target, "食"].sum() / total[target].sum()) / (table["食"].sum() / total.sum())
+bar_chart(dining, target, lambda v: f"{v:.0f}",
+          f"25–35 歲偏向餐飲，占比是平均的 {target_index:.2f} 倍",
           f"餐飲偏好指數，{PERIOD}（100＝全體平均）",
-          SOURCE + "指數高代表比較偏向餐飲，不代表花的錢比較多。",
+          SOURCE + f"未滿 20 歲和 20–25 歲的指數更高，但餐飲金額只有 {table['食'].iloc[0]:.0f} 億和 {table['食'].iloc[1]:.0f} 億。",
           "01_dining_preference.png", baseline=100)
 
 # ---- 圖 2：刷卡金額 ----
 core = ["35-40歲", "40-45歲", "45-50歲"]
 share = total[core].sum() / total.sum()
 bar_chart(total, core, lambda v: f"{v:,.0f}",
-          f"刷卡金額集中在 35–50 歲，占全部的 {share:.0%}",
+          f"刷卡金額集中在 35–50 歲，占六類合計的 {share:.0%}",
           f"六類合計刷卡金額，{PERIOD}（億元）",
           SOURCE + "沒有持卡人數，金額高不等於每個人花得多。",
           "02_spending_by_age.png")
@@ -100,7 +102,7 @@ monthly = (df[df["category"].isin(["食", "百貨"]) & df["ym"].between(201901, 
            .groupby(["month", "category"])["amount"].sum().unstack() / 1e8)
 fig, ax = new_figure("2021 年 2 月起，餐飲和百貨的分類很可能改過",
                      "每月刷卡金額，2019/01–2022/12（億元）",
-                     SOURCE + "官方沒有公告，「超市改列百貨」是推測。", 5.2)
+                     SOURCE + "我沒有找到公告，「超市改列百貨」是推測。", 5.2)
 for col, color, label in (("食", ORANGE, "餐飲食品"), ("百貨", BLUE, "百貨")):
     ax.plot(monthly.index, monthly[col], color=color, lw=2, label=label)
     ax.text(monthly.index[-1] + pd.Timedelta(days=15), monthly[col].iloc[-1], label,

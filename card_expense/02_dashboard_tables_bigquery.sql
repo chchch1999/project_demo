@@ -1,63 +1,32 @@
 -- =====================================================================
 -- 趨勢表和族群比較表（BigQuery）
--- 輸入：card.raw_age、card.raw_income
+-- 輸入：card.card_spend、card.card_anomalies（由 01 產生）
 -- 產出：
 --   card.dash_trend    每月趨勢（年齡層 × 消費類別，2014/01 起）
---   card.dash_segment  最近 12 個月的比較（規模、成長、平均每筆、偏好指數）
+--   card.dash_segment  2025/10–2026/09 和前 12 個月的比較（規模、成長、平均每筆、偏好指數）
 -- =====================================================================
 
 -- 每月趨勢 ----------------------------------------------------------
 CREATE OR REPLACE TABLE card.dash_trend AS
 SELECT
-  PARSE_DATE('%Y%m%d', CONCAT(ym, '01'))              AS month_start,
-  CASE category
-    WHEN '食' THEN '餐飲食品'
-    WHEN '衣' THEN '服飾'
-    WHEN '住' THEN '住宿居家'
-    WHEN '行' THEN '交通'
-    ELSE category
-  END                                                 AS category,
-  REPLACE(segment, '(含)', '')                        AS age_group,
-  -- 排序用：未滿20歲排 0，其他取第一個數字
-  IF(STARTS_WITH(segment, '未'), 0,
-     CAST(REGEXP_EXTRACT(segment, r'[0-9]+') AS INT64)) AS age_order,
-  CAST(txn_count AS INT64)                            AS txn_count,
-  CAST(amount AS INT64)                               AS amount,
-  CAST(amount AS INT64) / 100000000                   AS amount_100m,   -- 單位：億元
+  month_start,
+  category,
+  segment                                             AS age_group,
+  segment_order                                       AS age_order,
+  txn_count,
+  amount,
+  amount / 100000000                                  AS amount_100m,   -- 單位：億元
   -- 2021/02 起，餐飲和百貨的分類疑似改過，這兩類不能跨這個時間點比
-  IF(ym >= '202102', '2021/02 以後', '2021/02 以前')  AS period
-FROM card.raw_age
-WHERE category != '其他';                              -- 每年 5–6 月暴增，不放進分析
+  IF(month_start >= DATE '2021-02-01', '2021/02 以後', '2021/02 以前')  AS period
+FROM card.card_spend
+WHERE segment_type = 'age'
+  AND is_main_category;                               -- 不含「其他」
 
 
 -- 最近 12 個月 vs. 前 12 個月 --------------------------------------
 CREATE OR REPLACE TABLE card.dash_segment AS
-WITH spend AS (
-  SELECT '年齡' AS segment_type, * FROM card.raw_age
-  UNION ALL
-  SELECT '年收入' AS segment_type, * FROM card.raw_income
-),
-typed AS (
-  SELECT
-    segment_type,
-    PARSE_DATE('%Y%m%d', CONCAT(ym, '01'))            AS month_start,
-    CASE category
-      WHEN '食' THEN '餐飲食品'
-      WHEN '衣' THEN '服飾'
-      WHEN '住' THEN '住宿居家'
-      WHEN '行' THEN '交通'
-      ELSE category
-    END                                               AS category,
-    REPLACE(segment, '(含)', '')                      AS segment,
-    IF(STARTS_WITH(segment, '未'), 0,
-       CAST(REGEXP_EXTRACT(segment, r'[0-9]+') AS INT64)) AS segment_order,
-    CAST(txn_count AS INT64)                          AS txn_count,
-    CAST(amount AS INT64)                             AS amount
-  FROM spend
-  WHERE category != '其他'
-),
-latest AS (
-  SELECT MAX(month_start) AS last_month FROM typed
+WITH params AS (
+  SELECT DATE '2026-09-01' AS last_month              -- 分析期間的最後一個月，和 03_plot_charts.py 一致
 ),
 yearly AS (
   SELECT
@@ -65,31 +34,46 @@ yearly AS (
     SUM(IF(month_start >  DATE_SUB(last_month, INTERVAL 12 MONTH), amount, 0))    AS amount_now,
     SUM(IF(month_start <= DATE_SUB(last_month, INTERVAL 12 MONTH), amount, 0))    AS amount_prev,
     SUM(IF(month_start >  DATE_SUB(last_month, INTERVAL 12 MONTH), txn_count, 0)) AS txn_now
-  FROM typed
-  CROSS JOIN latest
-  WHERE month_start > DATE_SUB(last_month, INTERVAL 24 MONTH)
+  FROM card.card_spend
+  CROSS JOIN params
+  WHERE is_main_category
+    AND month_start > DATE_SUB(last_month, INTERVAL 24 MONTH)
+    AND month_start <= last_month
   GROUP BY segment_type, category, segment, segment_order
+),
+flagged AS (
+  SELECT segment_type, category, segment, COUNT(*) AS anomaly_months
+  FROM card.card_anomalies
+  CROSS JOIN params
+  WHERE month_start > DATE_SUB(last_month, INTERVAL 24 MONTH)
+    AND month_start <= last_month
+  GROUP BY segment_type, category, segment
 )
 SELECT
-  segment_type,
-  category,
-  segment,
-  segment_order,
-  amount_now / 100000000                              AS amount_100m,   -- 單位：億元
-  amount_now / amount_prev - 1                        AS yoy_growth,    -- 0.1 = 成長 10%
-  amount_now / txn_now                                AS avg_ticket,    -- 平均每筆，元
+  IF(y.segment_type = 'age', '年齡', '年收入')          AS segment_type,
+  y.category,
+  y.segment,
+  y.segment_order,
+  y.amount_now / 100000000                            AS amount_100m,   -- 單位：億元
+  y.amount_now / y.amount_prev - 1                    AS yoy_growth,    -- 0.1 = 成長 10%
+  y.amount_now / y.txn_now                            AS avg_ticket,    -- 平均每筆，元
   -- 偏好指數：這個族群花在這一類的比例 ÷ 所有人花在這一類的比例 × 100
-  -- 超過 100 = 比一般人更愛花在這裡
+  -- 超過 100 = 比平均更偏向這一類
   100
-    * (amount_now / SUM(amount_now) OVER (PARTITION BY segment_type, segment))
-    / (SUM(amount_now) OVER (PARTITION BY segment_type, category)
-       / SUM(amount_now) OVER (PARTITION BY segment_type)) AS preference_index
-FROM yearly;
+    * (y.amount_now / SUM(y.amount_now) OVER (PARTITION BY y.segment_type, y.segment))
+    / (SUM(y.amount_now) OVER (PARTITION BY y.segment_type, y.category)
+       / SUM(y.amount_now) OVER (PARTITION BY y.segment_type)) AS preference_index,
+  COALESCE(f.anomaly_months, 0)                       AS anomaly_months -- 24 個月內被標記異常的月數
+FROM yearly AS y
+LEFT JOIN flagged AS f
+  ON  y.segment_type = f.segment_type
+  AND y.category = f.category
+  AND y.segment = f.segment;
 
 
--- 餐飲食品：各年齡層比較 --------------------------------------------------------------
+-- 餐飲食品：各年齡層比較 --------------------------------------------
 SELECT segment, ROUND(amount_100m) AS amount_100m, ROUND(yoy_growth * 100, 1) AS yoy_pct,
-       ROUND(avg_ticket) AS avg_ticket, ROUND(preference_index) AS preference_index
+       ROUND(avg_ticket) AS avg_ticket, ROUND(preference_index) AS preference_index, anomaly_months
 FROM card.dash_segment
 WHERE segment_type = '年齡' AND category = '餐飲食品'
 ORDER BY segment_order;
